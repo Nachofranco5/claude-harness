@@ -160,8 +160,9 @@ colgado (`procesos_colgados.py`) → `git status` (nunca modelos, binarios, `.ve
 - 2026-11-16 · Auditoría de Jarvis: 8 subagentes (Fable/Opus) leyendo ~10.000 líneas cada uno EN PARALELO gastaron una
   ventana de 5 h y ~16 % semanal y se cortaron sin entregar nada (estimé 10–20 % para todo) → lecturas grandes: un área por
   ventana, a lo sumo 1–2 subagentes, y que cada uno ESCRIBA sus hallazgos a un archivo a medida que salen (si se corta, queda).
-- 2026-11-18 · El «⏸ Cortado» de A8 (13/11) seguía igual tras 4 sesiones más (partes 14–18 ya hechas) y casi rehago lo
-  hecho → al retomar una 🟡, `git log --grep <id>` ANTES de creerle al ⏸; y quien trabaja una 🟡 reescribe su ⏸ al cerrar.
+- 2026-11-18 y 11-29 · El «⏸ Cortado» de A8 seguía igual tras 4 sesiones (partes ya hechas) y H3b quedó ⬜ con su
+  commit subido (el tablero la daba como próxima) → antes de arrancar una 🟡 o ⬜, `git log --grep <id>` ANTES de creerle
+  al plan; y quien cierra marca ✅/reescribe su ⏸ en el MISMO commit de la tarea.
 - 2026-11-20 · `pytest … | tail -2 && git commit` commiteó con un test rojo (el `&&` mira a `tail`, no a pytest) → correr
   las pruebas, LEER el resultado y recién ahí el commit, en otro comando.
 - 2026-11-21 · Dos Monitor rotos: corren en bash, que se come el `$var` de un `powershell -Command "…"` → el vigía va en
