@@ -177,9 +177,9 @@ colgado (`procesos_colgados.py`) → `git status` (nunca modelos, binarios, `.ve
 - 2026-11-26 · Jarvis N1 le puso `?nombre=` a la URL de la ventana: el test (Playwright/Chromium) pasó, pero WebView2
   (.NET) dio «File not found» y Nacho abrió la app rota → lo que cambia cómo ARRANCA la app se prueba con el motor REAL
   y el camino real (la URL que arma la app, no una escrita en el test), y la app avisa sola si su pantalla no cargó.
-- 2026-11-26 · Suite completa (6 procesos) + tests locales + una bancada de GPU seguidos apagaron la PC (Kernel-Power 41,
-  bugcheck 0) y la rama de git quedó en CEROS («current branch appears to be broken») → entre una suite y una bancada,
-  pausa (o la bancada al salir Nacho); tras un apagón: `.git/refs/heads/<rama>` + reflog, `git fsck --full`, nada en
+- 2026-11-26 y 11-30 · Suite completa (6 procesos) + tests locales + una bancada/ensayo de GPU seguidos apagaron la PC
+  (Kernel-Power 41; el 26 la rama de git quedó en CEROS) → entre una suite y una bancada, pausa (o la bancada al salir
+  Nacho); se repitió → guardián en Jarvis (`bench/descanso.py`: la bancada/ensayo espera sola si la suite terminó hace poco); tras un apagón: `.git/refs/heads/<rama>` + reflog, `git fsck --full`, nada en
   ceros, y recién ahí seguir (la rama se repara con el último commit del reflog, sin `reset`). También 10 min SEGUIDOS
   de síntesis de voz + Whisper (Jarvis V4) la apagaron → todo script que repite trabajo GPU+CPU guarda cada toma AL
   MOMENTO (si se corta, retoma) y descansa ~1:1 (80 s de trabajo / 75 s quieto) desde el primer intento.
