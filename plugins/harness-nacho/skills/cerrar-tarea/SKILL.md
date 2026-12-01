@@ -20,6 +20,8 @@ Config: `.claude/harness.json` del proyecto MANDA; si no existe o le falta una c
    código o un test que lo pruebe): real → se arregla con su test en un commit más; falso → una línea en el docstring de
    por qué no aplica. Al terminar, `procesos_colgados.py --cortar` su `app-server-broker` (node). Nunca `/codex:rescue`
    ni que Codex escriba código. Si no hay `codex` o su cupo no alcanza: decirlo y seguir (no frena el cierre).
+   «Input exceeds the maximum length» (fixtures grandes en el diff, Jarvis L16 30/11) → revisar por commit, con base el
+   anterior, los commits de riesgo que no traen fixtures; decir qué quedó sin revisar.
 2. **Bug arreglado** → test que lo hubiera atrapado (si el proyecto tiene tests). **¿Se arregló la CLASE?** (regla
    «Arreglar la CLASE, no el caso»): regla general escrita, todos los lugares donde aplica revisados, test con el literal +
    ≥ 3 casos de otros temas. Si no, NO se cierra: completarlo o partir lo que falta en una tarea ⬜.
