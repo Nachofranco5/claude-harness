@@ -81,7 +81,9 @@ T1 → T2 y T3 (independientes) → T4
 Sin sección «Ideas extra»: todo lo que vale la pena es una tarea (o parte de una); lo que no, no se anota.
 
 ## Criterio para la Nota
-- Opus: planificar, arquitectura, bugs difíciles, decisiones que condicionan lo demás.
-- Sonnet: tarea bien especificada. Haiku: mecánica (renombrar, mover, completar listas).
+- **Sonnet · alto por defecto** en todo lo bien especificado (A/B cerrado 01/12: Sonnet 9/9 ok a ~1–3 % semanal por
+  tarea; Opus alto ~7–9 %). Opus SOLO si la tarea es: planificar, arquitectura, bug difícil sin causa conocida,
+  seguridad/permisos, o una decisión que condiciona lo demás; la Nota dice cuál de esas es.
+- Haiku: mecánica (renombrar, mover, completar listas). Un lote toma el modelo de su tarea más exigente.
 - Todo se hace en local (regla «Todo local»): no hay tareas «nube».
 - Avisar costo/tiempo en tareas caras (horas de GPU, muchos subagentes).

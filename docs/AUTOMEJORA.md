@@ -1,10 +1,18 @@
 # Automejora del harness (skill `/harness-nacho:automejora`)
-Última pasada: 2026-11-24
-Claude Code visto: 2.1.331 en el CHANGELOG (la app trae 2.1.330; `claude` de consola = `~\.local\bin\claude.cmd`)
-A re-medir: A/B Sonnet (I15, I17c, T65b) cuando se hagan · Codex: solo si deja de servir (3 lotes de riesgo seguidos sin nada real, o cupo) · TokenEconomizer apagado y fuera del instalador (desinstalarlo de esta PC cuando Nacho quiera).
+Última pasada: 2026-12-01
+Claude Code visto: 2.1.333 en el CHANGELOG (la app trae 2.1.331; `claude` de consola = `~\.local\bin\claude.cmd`)
+A re-medir: Sonnet por defecto (desde 01/12): en la próxima pasada, fallas de tareas Sonnet en `PRUEBAS-REALIZADAS` vs Opus · Codex: solo si deja de servir (3 lotes de riesgo seguidos sin nada real, o cupo) · TokenEconomizer apagado y fuera del instalador (desinstalarlo de esta PC cuando Nacho quiera).
 Descartado (no volver a proponer salvo que cambie algo): de la 1.ª lista corta (2/11): pixelfx, founder-skill, bama, animate, day-trader-skill, replica-skill, cleanyourtv, free-my-tv (un dominio, no el harness) · new-term-radar (duplica `buscar_novedades.py`) · my-claude-code-mods (mods personales) · CodeRabbit (cuenta externa) · groundwork-specflow, Roll Call, AI Skills (duplican el harness) · LocalLore (duplica la memoria) · Kobiton (móvil) · Exa (ya hay WebSearch) · coding-agent-skills, py-pit (pisan superpowers/uv) · claude-telegram-voice, plugin oficial de Telegram (Jarvis tiene su bot) · code-review-harness (lo cubre el verificador) · AnythingMCP (nube de terceros) · (10/11) best-agent-memory-mcp (ranking; duplica la memoria) · agent-autoloop (duplica `automatico`) · champion-kit, xcode (otro uso) · (19/11) lot-map (la app ya muestra tareas y subagentes) · 9routerx (gateway de terceros en el medio de Claude) · Brain4Agent (memoria CJK) · article2media, phonebox, agentes-chat, ste80-humanizer, cinematic-skill, sap-ux-fiori-tools, theme-examples (otro uso) · (23/11, los trajo Nacho) Memanto (memoria: nube por defecto; local = Docker + Ollama, que pelea la VRAM de Jarvis; duplica CLAUDE.md + memoria + planes) · Ruflo, ex claude-flow (enjambres de agentes con ~300 herramientas MCP: la lección del 16/11 — muchos agentes en paralelo gastan la ventana sin entregar — y duplica `automatico`) · codebase-memory-mcp (índice de código en grafo: su «120× menos tokens» compara contra leer archivo por archivo, no contra Grep + `mapa.md`; solo volvería con un A/B de `medir_tokens.py` que muestre ahorro).
 
 ## Historial (lo más nuevo arriba; ≤ 8 líneas por pasada)
+### 2026-12-01 (0.3.38) — A/B de modelo cerrado: Sonnet por defecto
+- A/B del 29/10 cerrado (`registro.jsonl`): Sonnet 9/9 «ok» a ~1–3 % semanal por tarea; Opus alto 7–9 % (L6, L8c).
+  `PRUEBAS-REALIZADAS` no tiene fallas atribuidas a ninguna de las dos. Pero las Notas de Jarvis eligen 47 Opus / 11 Sonnet.
+  → `planificar`: Sonnet · alto por defecto; Opus solo con motivo nombrado (planificar, arquitectura, bug sin causa, seguridad).
+- Claude Code 2.1.332–333: solo mods (`session.end` con razón `unload`, `lasts: "transcript"`); ningún mod del harness usa `session.end`. Nada rompe.
+- Uso: semanal 59 % con 3,7 días por delante (al ritmo).
+- Descartado: opengame, unprompted, ai-studio-skill, carbon-electra, oil-slide, 100x-engineer-skill, KuroCat, clipy, inkworks (otro uso)
+  · Versine (MCP de plata: regla de no mover dinero) · HN «Claude sabotea ML» (sin evidencia en Jarvis: S1/bancadas salieron).
 ### 2026-11-24 (0.3.35) — Codex permanente
 - **Codex se queda** (Nacho: «hizo un buen trabajo»; 5 reales en 5 revisiones, 1 falso de 6): paso 1b de `cerrar-tarea`,
   Perfil de reglas, GUIA, `MEDICION-codex.md` cerrado. `instalar.ps1` ahora instala plugin + CLI (npm) + `codex.cmd` y
