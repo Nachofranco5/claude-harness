@@ -39,6 +39,13 @@ Config: `.claude/harness.json` del proyecto MANDA; si no existe o le falta una c
    **Al sumar, releer TODAS las tandas**: un paso que esta tarea volvió viejo (ej. «te pregunta ¿Sí o no? → decí no»
    cuando ya no pregunta) se corrige o se saca; un paso viejo puede mandar algo de verdad. Lo que no es una prueba
    (una grabación que destraba una tarea, algo que «pasa solo») va al final, con su título diciendo qué es.
+   **Cada paso, detallado para hacerlo sin pensar** (Nacho, 2026-12-01: «pedí un millón de veces que sean
+   detalladas»; la 1.6 no decía si era por voz o escrito y la 2.10 no se entendió): (a) POR DÓNDE: «por voz», «escrito
+   en la ventana de Argos» o «desde el celu (Telegram)»; si da igual, decirlo; (b) la frase EXACTA y NATURAL, como él la
+   diría: nunca muletillas que la app necesita para entender («en tu navegador», nombres de herramientas): si la
+   prueba solo pasa con la muletilla, la app está mal, no la prueba; (c) dónde tocar con nombres de lo que ve en
+   pantalla (botón, menú, pestaña), un clic por línea; (d) qué tiene que ver/oír y qué NO. Si un paso necesita más
+   de 3 líneas para entenderse, partirlo en pasos.
    Formato (Markdown prolijo; pasos que se entiendan solos, sin jerga: lo vago no le sirve):
    ```
    ## ⬜ Tanda <n> · <lo que necesitás a mano> — <qué se prueba> (~minutos)
