@@ -126,7 +126,8 @@ colgado (`procesos_colgados.py`) → `git status` (nunca modelos, binarios, `.ve
   revisiones; revisa cada lote de riesgo, paso 1b de `cerrar-tarea`). TokenEconomizer apagado (19/11). Medir un plugin: `scripts/medir_tokens.py`.
 - Programas: Git for Windows (Bash), GitHub CLI, Python 3.12 global (+ `uv` por proyecto), Node (nvm), FFmpeg, Brave,
   AIMP, Steam. NO tiene Paint; en pruebas que abren apps: la Calculadora (nunca el Bloc de notas). Su IPv6 se cae a
-  ráfagas: todo HTTP con tope por dirección.
+  ráfagas: todo HTTP con tope por dirección. Notificaciones de Windows APAGADAS (`ToastEnabled = 0`) y sin WhatsApp de
+  escritorio (usa WhatsApp Web): nada que dependa de avisos de Windows anda sin que él las prenda.
 - Forma de trabajar: prueba en tandas (no pruebas sueltas); en procesos largos quiere cada aviso con cuánto falta.
   Lo de VARIAS HORAS (bancadas, afinados, GPU) NUNCA de noche (duerme al lado de la PC: el ruido): solo cuando sale
   de casa → preguntarle «¿cuándo salís?» y planearlo ahí. Entrevista (`entrevista`) 1 vez por semana.
@@ -188,3 +189,5 @@ colgado (`procesos_colgados.py`) → `git status` (nunca modelos, binarios, `.ve
   todo proyecto con tests tiene una traba en conftest que frena apagar/reiniciar (Jarvis: `_nunca_apagar_la_pc`).
 - 2026-11-25 · Una bancada con LLM bajó 114→102; corrí el código VIEJO solo en los casos que fallaron y «ganó» 11 a 5
   (los elegidos por fallar mejoran solos) → A/B = los MISMOS casos, viejo y nuevo, en la misma tanda (dio 11 = 11).
+- 2026-12-01 · Un script de fondo SIN consola (DETACHED_PROCESS) lanzaba `gh.exe` y cada llamada abría su ventana
+  («GitHub CLI» parpadeando al abrir Claude) → todo hijo de un proceso sin consola va con `CREATE_NO_WINDOW`.
