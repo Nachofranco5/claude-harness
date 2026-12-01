@@ -12,7 +12,7 @@ description: >-
 - `<id>` = T5, H2, T3b… Sin id o "la próxima" = la que trae el tablero.
 - **Lote** (`L2`): la fila del lote en la cola de la cabecera dice sus tareas; hacerlas TODAS en esta ventana, en
   ese orden, leyendo cada una por rango cuando le toca. Una suite completa al final del lote (tests puntuales entre
-  medio), un commit por tarea, `cerrar-tarea` por tarea pero Consejos/tarjeta una sola vez al final. Si el uso no
+  medio), un commit por tarea (uno del lote si su código quedó entrelazado y separarlo deja un commit que no arranca), `cerrar-tarea` por tarea pero Consejos/tarjeta una sola vez al final. Si el uso no
   alcanza para todas: cerrar las hechas y marcar el lote `🟡` con `> ⏸ Cortado` (cuáles faltan).
 - **Piden UNA tarea que está en un lote con otras ⬜** («hacé la T5») → se hace el LOTE entero (decirlo en una línea).
   Si la pedida va sola en su lote pero el tablero avisa que otro lote ⬜ toca su código → juntarlos en la cola primero
@@ -23,6 +23,8 @@ description: >-
 
 ## 2. Antes de tocar nada (si algo falla, decirlo y frenar)
 - **Estado**: `✅` → avisar, no rehacer. `🟡` con `> ⏸ Cortado…` → seguir desde ahí y borrar esa línea.
+  Antes de creerle a una ⬜ o 🟡: `git log --oneline --grep <id>` (18/11 y 29/11: un ⏸ quedó viejo tras 4 sesiones y
+  una ⬜ ya tenía su commit subido); lo hecho se marca ✅ y se sigue con lo que falta.
 - **Modelo** (el tuyo lo dice el system prompt; orden Haiku < Sonnet < Opus): si es MÁS DÉBIL que el de la
   Nota → avisar y no arrancar (salvo que Nacho insista). Si es más fuerte → seguir y decirlo en Consejos.
 - **Todo local**: se hace en esta PC aunque un plan viejo diga «Dónde: nube». Si esta sesión corre en la nube

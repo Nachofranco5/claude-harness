@@ -11,7 +11,8 @@ Config: `.claude/harness.json` del proyecto MANDA; si no existe o le falta una c
 
 1. **Pruebas** → subagente `verificador` (si no está disponible, correr vos el comando `pruebas`). Si algo
    falla: arreglar y volver a correr; NO se cierra con pruebas rojas. Lo que no se pudo probar (GPU, app
-   real, red) se declara con cómo probarlo.
+   real, red) se declara con cómo probarlo. Correr, LEER el resultado y recién ahí el commit, en otro comando
+   (20/11: `pytest … | tail -2 && git commit` commiteó con un test rojo: el `&&` mira a `tail`).
 1b. **Revisión de Codex** (permanente desde 24/11, Nacho) en todo lote de riesgo: Opus · alto que toque permisos, secretos,
    lo que sale de la PC o el cerebro. Con la suite verde y el lote COMMITEADO (con base `HEAD` y cambios sin commitear el
    diff sale vacío), ANTES del push, en segundo plano:
@@ -55,7 +56,7 @@ Config: `.claude/harness.json` del proyecto MANDA; si no existe o le falta una c
 6. **Memoria del proyecto**: si cambió algo estructural (archivo nuevo, API nueva, cómo probar) → mapa del
    `CLAUDE.md` en 1 línea. El detalle de un área va a `.claude/rules/<área>.md` (con `paths:`), no al
    CLAUDE.md. Si el CLAUDE.md pasa de ~100 líneas o 12 KB → sugerir `/podar` en Consejos.
-7. **Plan**: título → `✅ (fecha; resumen de 1 línea)`. Borrar `> ⏸` si quedó. En `docs/RESUMEN-pendientes.md` (igual a la cola, una línea por lote): sacar la tarea de la línea de su lote (lote ✅ → borrar la línea); tarea nueva → dentro de la línea de su lote. Lo visto de paso → reglas
+7. **Plan**: título → `✅ (fecha; resumen de 1 línea)` en el MISMO commit de la tarea. Borrar `> ⏸` si quedó. En `docs/RESUMEN-pendientes.md` (igual a la cola, una línea por lote): sacar la tarea de la línea de su lote (lote ✅ → borrar la línea); tarea nueva → dentro de la línea de su lote. Lo visto de paso → reglas
    «Lo que NO es de la misma clase» y «La lista no crece sola» (arreglarlo si es chico, sumarlo a la ⬜ del mismo código
    si Nacho lo vería, o nada; NUNCA un id nuevo por algo que no pidió ni vería). Si la tarea es parte de un lote, seguir
    con la próxima del lote en la misma ventana (una suite al final del lote, un commit por tarea). Si todas las tareas quedaron ✅ → `(cerrado)` en el título del plan.

@@ -26,10 +26,8 @@ El `CLAUDE.md` del proyecto manda en lo específico. Si sos un subagente: solo a
 - **Ideas en bruto** (Nacho manda todo junto): clasificarlas y volcarlas a los planes QUE YA EXISTEN (nunca un `PLAN-*.md`
   nuevo para algo que ya tiene plan); son bosquejos: elegir la mejor implementación y preguntar solo lo que es de él.
 - **Lo que se lee siempre, liviano**: CLAUDE.md, reglas y cabecera de planes = solo lo vivo; lo hecho, una línea.
-- Flujo: planificar con el modelo fuerte; cada LOTE en ventana NUEVA («Hacé el lote L2 de docs/PLAN-X.md»: todas sus
-  tareas, una suite al final, un commit por tarea; uno del lote si su código quedó entrelazado y separarlo deja un
-  commit que no arranca), sin cambiar de modelo adentro. Cada Nota dice modelo, esfuerzo y si necesita a Nacho ANTES
-  (la tarjeta se arma con eso). Sin modo automático (sacado 20/11: la app no deja que una ventana abra la siguiente sola).
+- Flujo: planificar con el modelo fuerte; cada LOTE en ventana NUEVA («Hacé el lote L2 de docs/PLAN-X.md»; cómo: skill
+  `tarea`), sin cambiar de modelo adentro. Cada Nota dice modelo, esfuerzo y si necesita a Nacho ANTES (arma la tarjeta).
 
 ## Ejecutar como un profesional
 - **"Listo" = probado con evidencia**: decir qué se corrió y qué dio (tests, captura, log). Nunca "debería andar". Lo que no se pudo probar se declara, con cómo probarlo.
@@ -119,9 +117,8 @@ colgado (`procesos_colgados.py`) → `git status` (nunca modelos, binarios, `.ve
   16 GB VRAM. El CPU caliente APAGA la PC (Kernel-Power 41 con cargas largas): lo que rinda en GPU va a la GPU; lo pesado
   de CPU con pausas y sin `-n` gigante. La GPU no calienta (sus errores `nvlddmkm` son otra cosa).
 - Claude: app de escritorio (pestaña Code, sesiones locales; NUNCA nube). Claude Code viene dentro de la app (MSIX en
-  `%LOCALAPPDATA%\Claude-Data\…`); `claude` de consola = `~\.local\bin\claude.cmd` (lo deja `instalar.ps1`) y NO tiene
-  sesión propia: en una PC nueva `claude -p` dice «Not logged in» hasta que Nacho corra `claude` → `/login` una vez en
-  una terminal (en la notebook ya está, 2026-11-01: TokenEconomizer con `microskills=on`; en otra PC, `envfacts` hasta el login).
+  `%LOCALAPPDATA%\Claude-Data\…`); `claude` de consola = `~\.local\bin\claude.cmd` (lo deja `instalar.ps1`; en una PC
+  nueva pide `claude` → `/login` una vez en una terminal; en la notebook ya está).
 - Plugins de todos los proyectos: harness-nacho, uso-widget y **Codex** (permanente desde 24/11, Nacho: 5 bugs reales en 5
   revisiones; revisa cada lote de riesgo, paso 1b de `cerrar-tarea`). TokenEconomizer apagado (19/11). Medir un plugin: `scripts/medir_tokens.py`.
 - Programas: Git for Windows (Bash), GitHub CLI, Python 3.12 global (+ `uv` por proyecto), Node (nvm), FFmpeg, Brave,
@@ -139,55 +136,37 @@ colgado (`procesos_colgados.py`) → `git status` (nunca modelos, binarios, `.ve
 ### Lecciones (errores de Claude que no se repiten)
 - 2026-11-01 · Abrí un video de YouTube en el navegador interno para leerlo y quedó SONANDO → sacar el dato
   (JS/`get_page_text`) y cerrar la pestaña en el mismo paso; nunca dejar algo reproduciéndose.
-- 2026-11-01 · Dos skills tenían el YAML roto («: » en el texto) → al tocar una skill o un mod: `claude plugin validate
-  <carpeta>`; descripciones largas como `description: >-`.
-- 2026-11-03 · Le puse EcoQoS al PID de `Popen` y era el LANZADOR del venv de uv (el Python real es otro proceso, no hereda)
-  → lo que se aplica a un Python hijo lo hace el hijo sobre sí mismo; verificar que llegó antes de medir.
 - 2026-11-03, 11-09 y 11-18 · `kill` de Git Bash y `TaskStop` (de un pytest o de un Monitor: su `tail -f`) dejan vivos
   a los nietos → después de cortar, `procesos_colgados.py` (los ve; mira todo lo vivo) y `--cortar` hasta «OK».
-- 2026-11-03 · `powercfg /requests` pide admin → si la PC se durmió sola lo dice el Visor de eventos (System, Kernel-Power
-  42, «Sleep Reason»). Antes de pedirle una prueba a Nacho, buscar el registro que ya la tiene.
+- 2026-11-03 · Antes de pedirle una prueba a Nacho, buscar el registro que ya la tiene (¿se durmió sola? Visor de
+  eventos, System, Kernel-Power 42; `powercfg /requests` pide admin).
 - 2026-11-04 y 11-12 · Intenté sumarme permisos (frenado, con razón) y otro permiso que me trababa lo seguí de largo →
   Claude NUNCA cambia sus propios permisos, pero **un permiso que traba es PRIORIDAD**: decirlo EN ESE MOMENTO con el
   cambio exacto (archivo, línea, qué poner, qué riesgo); lo que no sean mis permisos (rutas, PATH), arreglarlo ya.
-- 2026-11-08 · Un `def` nuevo pisó otro del mismo nombre en ese archivo (Jarvis `bench/cerebro.py`) → antes de un `def`
-  en un archivo grande, grep `def <nombre>`.
+- 2026-11-08 · Un `def` nuevo pisó otro del mismo nombre → antes de un `def` en un archivo grande, grep `def <nombre>`.
 - 2026-11-10 · Un sitio dio 403 a una descarga directa y fui a probar cabeceras para ver cuál pasaba ([Bot Check
   Circumvention], con razón) → si un sitio solo deja a navegadores, el camino es un navegador real como lo haría el
   usuario; nunca disfrazar el pedido.
-- 2026-11-17 y 11-18 · Chequeos flojos dieron ✅ con el bug vivo (/llue/ sin el «si»; «pendrive» dicho pero copió a
-  Descargas) → todo chequeo de un bug se corre contra la frase MALA literal y tiene que fallar (Jarvis: `mal`); leer lo
-  que DIJO e HIZO cada ✅, no solo contar ✅/❌.
-- 2026-11-16 · Auditoría de Jarvis: 8 subagentes (Fable/Opus) leyendo ~10.000 líneas cada uno EN PARALELO gastaron una
-  ventana de 5 h y ~16 % semanal y se cortaron sin entregar nada (estimé 10–20 % para todo) → lecturas grandes: un área por
-  ventana, a lo sumo 1–2 subagentes, y que cada uno ESCRIBA sus hallazgos a un archivo a medida que salen (si se corta, queda).
-- 2026-11-18 y 11-29 · El «⏸ Cortado» de A8 seguía igual tras 4 sesiones (partes ya hechas) y H3b quedó ⬜ con su
-  commit subido (el tablero la daba como próxima) → antes de arrancar una 🟡 o ⬜, `git log --grep <id>` ANTES de creerle
-  al plan; y quien cierra marca ✅/reescribe su ⏸ en el MISMO commit de la tarea.
-- 2026-11-20 · `pytest … | tail -2 && git commit` commiteó con un test rojo (el `&&` mira a `tail`, no a pytest) → correr
-  las pruebas, LEER el resultado y recién ahí el commit, en otro comando.
+- 2026-11-17 y 11-18 · Chequeos flojos dieron ✅ con el bug vivo → todo chequeo de un bug se corre contra la frase MALA
+  literal y tiene que fallar; leer lo que DIJO e HIZO cada ✅, no solo contar ✅/❌.
+- 2026-11-16 · 8 subagentes leyendo ~10.000 líneas cada uno en paralelo gastaron la ventana de 5 h y ~16 % semanal sin
+  entregar nada → lecturas grandes: un área por ventana, 1–2 subagentes, cada uno ESCRIBE sus hallazgos a un archivo al salir.
 - 2026-11-21 · Dos Monitor rotos: corren en bash, que se come el `$var` de un `powershell -Command "…"` → el vigía va en
   un `.ps1` con `-File` (y `-cmatch`: `-match` no distingue mayúsculas, «FALL» calzaba en «fallo»).
 - 2026-11-24 · Quise probar una librería con `uv run --with <paquete>` y el clasificador lo frenó (bajar código nuevo)
   → una dependencia nueva es decisión de Nacho: medir primero sin ella y, si hace falta, proponerla con el motivo.
 - 2026-11-26 y 12-01 · Edit se comió un salto de línea (`new_string` vacío) y, otra vez, el ESPACIO FINAL de `new_string`
   (rompió una regex) → `old/new_string` terminan en un carácter visible (línea ENTERA); y compilar/correr un test ya.
-- 2026-11-25 · Write/Edit convierten el escape de un carácter invisible («barra u 200b») en el carácter REAL: un Edit
-  «no cambió nada» y un test quedó con el invisible escrito tal cual → en código, armarlo con `chr(0x200B)` o con un
-  `.py` que reemplace por código de carácter; después buscar el carácter (ruff PLE2515 lo ve).
-- 2026-11-26 · Jarvis N1 le puso `?nombre=` a la URL de la ventana: el test (Playwright/Chromium) pasó, pero WebView2
-  (.NET) dio «File not found» y Nacho abrió la app rota → lo que cambia cómo ARRANCA la app se prueba con el motor REAL
-  y el camino real (la URL que arma la app, no una escrita en el test), y la app avisa sola si su pantalla no cargó.
-- 2026-11-26 y 11-30 · Suite completa (6 procesos) + tests locales + una bancada/ensayo de GPU seguidos apagaron la PC
-  (Kernel-Power 41; el 26 la rama de git quedó en CEROS) → entre una suite y una bancada, pausa (o la bancada al salir
-  Nacho); se repitió → guardián en Jarvis (`bench/descanso.py`: la bancada/ensayo espera sola si la suite terminó hace poco); tras un apagón: `.git/refs/heads/<rama>` + reflog, `git fsck --full`, nada en
-  ceros, y recién ahí seguir (la rama se repara con el último commit del reflog, sin `reset`). También 10 min SEGUIDOS
-  de síntesis de voz + Whisper (Jarvis V4) la apagaron → todo script que repite trabajo GPU+CPU guarda cada toma AL
-  MOMENTO (si se corta, retoma) y descansa ~1:1 (80 s de trabajo / 75 s quieto) desde el primer intento.
-- 2026-11-25 · Pasé `subprocess.run` a otra función y un test que tapaba la vieja corrió `shutdown /s` DE VERDAD
-  (cancelado a tiempo) → al mover una llamada, grep de los tests que la tapan (`setattr(…, "run"`) ANTES de correrlos;
-  todo proyecto con tests tiene una traba en conftest que frena apagar/reiniciar (Jarvis: `_nunca_apagar_la_pc`).
-- 2026-11-25 · Una bancada con LLM bajó 114→102; corrí el código VIEJO solo en los casos que fallaron y «ganó» 11 a 5
-  (los elegidos por fallar mejoran solos) → A/B = los MISMOS casos, viejo y nuevo, en la misma tanda (dio 11 = 11).
+- 2026-11-25 · Write/Edit convierten el escape de un carácter invisible («barra u 200b») en el carácter REAL → en código,
+  armarlo con `chr(0x200B)`; después buscar el carácter (ruff PLE2515 lo ve).
+- 2026-11-26 · Un test con Chromium pasó y la app real (WebView2) no arrancaba → lo que cambia cómo ARRANCA la app se
+  prueba con el motor y el camino REALES, y la app avisa sola si su pantalla no cargó (detalle: reglas de área).
+- 2026-11-26 y 11-30 · Suite + bancada de GPU seguidas apagaron la PC (Kernel-Power 41; una vez la rama de git quedó en
+  ceros) → pausa entre trabajos pesados; todo script que repite GPU+CPU guarda cada toma AL MOMENTO y descansa ~1:1;
+  tras un apagón, `git fsck --full` + reflog antes de seguir (detalle y guardián: Jarvis `.claude/rules/bancadas.md`).
+- 2026-11-25 · Un test que tapaba una llamada vieja corrió `shutdown /s` DE VERDAD → al mover una llamada, grep de los
+  tests que la tapan ANTES de correrlos; todo proyecto con tests tiene una traba en conftest que frena apagar/reiniciar.
+- 2026-11-25 · Corrí el código VIEJO solo en los casos que fallaron y «ganó» (los elegidos por fallar mejoran solos)
+  → A/B = los MISMOS casos, viejo y nuevo, en la misma tanda.
 - 2026-12-01 · Un script de fondo SIN consola (DETACHED_PROCESS) lanzaba `gh.exe` y cada llamada abría su ventana
   («GitHub CLI» parpadeando al abrir Claude) → todo hijo de un proceso sin consola va con `CREATE_NO_WINDOW`.
