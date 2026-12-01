@@ -78,6 +78,9 @@ def escribir(ruta: Path, texto: str) -> None:
 
 # ── Red: GitHub con `gh` (autenticado, 30 búsquedas/min) o urllib; todo con tope de tiempo ─────────────────────
 GH = shutil.which("gh")
+# Este script corre de fondo SIN consola (DETACHED_PROCESS): cada programa de consola que lanza (gh.exe) abriría su
+# PROPIA ventana («GitHub CLI» parpadeando una vez por búsqueda). Todo hijo va con CREATE_NO_WINDOW.
+SIN_VENTANA = {"creationflags": 0x08000000} if os.name == "nt" else {}
 
 
 def http(url: str, encabezados: dict | None = None, tope: float = 12) -> bytes:
@@ -92,7 +95,8 @@ def github(ruta: str, crudo: bool = False, encabezados: dict | None = None):
         enc["Accept"] = "application/vnd.github.raw"
     if GH:
         cmd = [GH, "api", ruta] + [x for k, v in enc.items() for x in ("-H", f"{k}: {v}")]
-        r = subprocess.run(cmd, capture_output=True, timeout=30, encoding="utf-8", errors="replace")
+        r = subprocess.run(cmd, capture_output=True, timeout=30, encoding="utf-8", errors="replace",
+                           **SIN_VENTANA)
         if r.returncode != 0:
             raise RuntimeError(r.stderr.strip()[:200])
         return r.stdout if crudo else json.loads(r.stdout or "null")
