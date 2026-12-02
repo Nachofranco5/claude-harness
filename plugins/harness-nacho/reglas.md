@@ -170,3 +170,5 @@ colgado (`procesos_colgados.py`) → `git status` (nunca modelos, binarios, `.ve
   → A/B = los MISMOS casos, viejo y nuevo, en la misma tanda.
 - 2026-12-01 · Un script de fondo SIN consola (DETACHED_PROCESS) lanzaba `gh.exe` y cada llamada abría su ventana
   («GitHub CLI» parpadeando al abrir Claude) → todo hijo de un proceso sin consola va con `CREATE_NO_WINDOW`.
+- 2026-12-02 · Un `git add a b c 2>/dev/null` con UNA ruta inexistente no sumó NADA y el commit salió solo con los tests
+  → `git add` solo de rutas que existen, sin tapar el error, y leer `git status` antes de cada commit.
