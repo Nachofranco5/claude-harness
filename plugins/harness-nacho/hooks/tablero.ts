@@ -283,6 +283,18 @@ export function lineaAutoprueba(texto?: string): string | undefined {
     ' → leer su sección «Fallaron» y sumar cada causa a la ⬜ del mismo código (no son pruebas para Nacho).'
 }
 
+// Modelos de IA locales (Nacho, 2026-12-02: «que se busquen modelos más actuales que puedan ser mejores»): la fecha
+// de la última búsqueda es la 1.ª sección `## AAAA-MM-DD` del registro (`modelos.registro` de .claude/harness.json).
+export function lineaModelos(m: { texto?: string; registro: string; comando: string; dias: number } | undefined,
+  ahora: number): string | undefined {
+  if (!m || m.texto === undefined) return undefined
+  const f = m.texto.match(/^##\s+(\d{4}-\d{2}-\d{2})/m)
+  const d = f ? Math.floor((ahora - Date.parse(`${f[1]}T00:00:00Z`)) / 86_400_000) : undefined
+  if (d !== undefined && d <= m.dias) return undefined
+  return `- 🧠 Modelos: ${d === undefined ? 'nunca se buscó' : `última búsqueda hace ${d} días`} (\`${m.registro}\`) → ` +
+    `ofrecerle a Nacho \`${m.comando}\` (¿salió uno mejor que el actual?; medirlo con números antes de cambiar).`
+}
+
 export const TANDA_PRUEBAS = 6
 
 // Lo que se carga en CADA ventana se mide en peso, no en líneas: el CLAUDE.md de Jarvis cumplía «≤ 100 líneas» con
@@ -299,7 +311,7 @@ export function lineaPeso(d: { claudeMd?: string; reglas?: string }): string | u
     : undefined
 }
 
-export function armarTablero(d: { planes: Plan[]; pruebas?: string; resumen?: string; git?: Git; uso?: Uso[]; ahora?: number; avisos?: string[]; automejora?: string; errores?: Errores; novedades?: string; claudeMd?: string; reglas?: string; autoprueba?: string }): string {
+export function armarTablero(d: { planes: Plan[]; pruebas?: string; resumen?: string; git?: Git; uso?: Uso[]; ahora?: number; avisos?: string[]; automejora?: string; errores?: Errores; novedades?: string; claudeMd?: string; reglas?: string; autoprueba?: string; modelos?: { texto?: string; registro: string; comando: string; dias: number } }): string {
   // Con novedades a la vista alcanza con esa línea: también ofrece /automejora.
   const mejora = lineaNovedades(d.novedades) ?? avisoAutomejora(d.automejora, d.ahora ?? Date.now())
   const lineas = [
@@ -325,6 +337,8 @@ export function armarTablero(d: { planes: Plan[]; pruebas?: string; resumen?: st
   if (err) lineas.push(err)
   const auto = lineaAutoprueba(d.autoprueba)
   if (auto) lineas.push(auto)
+  const mod = lineaModelos(d.modelos, d.ahora ?? Date.now())
+  if (mod) lineas.push(mod)
   const peso = lineaPeso(d)
   if (peso) lineas.push(peso)
   lineas.push('Si Nacho pide "la próxima tarea", es el lote (o la tarea) de arriba: leer SOLO esos rangos del plan.')

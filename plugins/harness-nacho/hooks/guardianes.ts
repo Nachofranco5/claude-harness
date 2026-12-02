@@ -13,6 +13,9 @@ export type Config = {
   // Registro de errores de la app que se construye (regla «La app anota sus errores»): archivo que escribe la app sola
   // y el comando con que Claude saca uno arreglado. Sin la clave vale la convención `errores/ERRORES.md`.
   errores: { archivo: string; resolver?: string }
+  // Proyectos con modelos de IA locales (Nacho, 2026-12-02): cada `dias` el tablero recuerda buscar si salió uno mejor.
+  // `registro` = doc con una sección `## AAAA-MM-DD …` por búsqueda (la más nueva arriba); `comando` = cómo se busca.
+  modelos?: { registro: string; comando: string; dias: number }
 }
 
 // Lo que NO cuenta como "cambio de código": una charla, un plan o docs no se frenan.
@@ -39,6 +42,13 @@ export function leerConfig(texto?: string): Config {
       archivo: typeof j.errores?.archivo === 'string' && j.errores.archivo.trim() ? j.errores.archivo : 'errores/ERRORES.md',
       resolver: typeof j.errores?.resolver === 'string' ? j.errores.resolver : undefined,
     },
+    modelos: typeof j.modelos?.registro === 'string' && j.modelos.registro.trim()
+      ? {
+          registro: j.modelos.registro,
+          comando: typeof j.modelos.comando === 'string' && j.modelos.comando.trim() ? j.modelos.comando : '/buscar-modelos todo',
+          dias: Number.isFinite(j.modelos.dias) && j.modelos.dias > 0 ? j.modelos.dias : 14,
+        }
+      : undefined,
   }
 }
 

@@ -43,12 +43,13 @@ El `CLAUDE.md` del proyecto manda en lo específico. Si sos un subagente: solo a
 - Si la tarea resulta más grande que una sesión: partirla en el plan (T3a/T3b) en vez de apurarla.
 - **Bug arreglado = test que lo hubiera atrapado** (si el proyecto tiene tests), de la regla general (ver «Arreglar la CLASE»).
 - **Antes de algo irreversible** (borrar, mover datos, migrar, reescribir mucho): commit o copia primero y mirar el destino. Nunca `reset --hard`, `push --force` ni borrar ramas sin preguntar.
-- **Editar archivos con Edit/Write, no con heredoc, `cat >`/`cat >>` ni `sed -i`** (Windows: los heredocs metieron
+- **Editar archivos con Edit/Write, no con heredoc, `cat >`/`cat >>`, `sed -i` ni `Set-Content`** (BOM; los heredocs metieron
   caracteres de control y Git Bash se come las barras invertidas; un `cat >` suelto queda esperando teclado; lo de `sed` no se deshace
   con `/rewind`). Un script de prueba = Write a un `.py` del scratchpad. Borrar = mover a `ELIMINAR/` o Papelera, no `rm`.
 - **Decisiones de Nacho** → al plan, sección "Decisiones (fecha)", para no volver a preguntarlas. Preguntar solo lo que es suyo de decidir: pocas preguntas juntas, con opciones y la recomendada primero.
 - **Al entregar**: qué cambió PARA ÉL (qué ve o hace distinto) en 1–3 líneas; los archivos, como links clicables y solo si sirven.
 - Antes de algo caro (horas de GPU, tarea larga, muchos subagentes): estimar costo/tiempo y avisar.
+- **Modelos locales** (12-02): `modelos` en `.claude/harness.json` → el tablero avisa cuándo buscar uno mejor.
 - Secretos y datos de clientes: nunca al repo, a logs públicos ni a servicios externos.
 
 ## Tablero (marcas que lee el hook al arrancar)
@@ -114,7 +115,7 @@ colgado (`procesos_colgados.py`) → `git status` (nunca modelos, binarios, `.ve
 
 ### Perfil (PC y programas de Nacho; vale en todo proyecto)
 - Notebook Windows 11 (Insider, en INGLÉS: carpetas «Downloads», «Documents»), i7-12700H, 32 GB RAM, RTX 3080 Ti Laptop
-  16 GB VRAM. El CPU caliente APAGA la PC (Kernel-Power 41 con cargas largas): lo que rinda en GPU va a la GPU; lo pesado
+  16 GB VRAM. SIEMPRE enchufada (nada para batería). El CPU caliente APAGA la PC (Kernel-Power 41 con cargas largas): lo que rinda en GPU va a la GPU; lo pesado
   de CPU con pausas y sin `-n` gigante. La GPU no calienta (sus errores `nvlddmkm` son otra cosa).
 - Claude: app de escritorio (pestaña Code, sesiones locales; NUNCA nube). Claude Code viene dentro de la app (MSIX en
   `%LOCALAPPDATA%\Claude-Data\…`); `claude` de consola = `~\.local\bin\claude.cmd` (lo deja `instalar.ps1`; en una PC

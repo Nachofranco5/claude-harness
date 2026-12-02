@@ -236,6 +236,7 @@ export const register: Register = on => {
         quiet($.fs.read('CLAUDE.md')) as Promise<string | undefined>,
         quiet($.fs.read('docs/AUTOPRUEBA.md')) as Promise<string | undefined>,
       ])
+      const textoModelos = cfg.modelos ? await quiet($.fs.read(cfg.modelos.registro)) as string | undefined : undefined
       if (avisos.length && !avisoVersionDado) {
         avisoVersionDado = true
         $.ui.toast('harness-nacho: plugin desactualizado o sin publicar (la IA te dice cómo arreglarlo)')
@@ -247,7 +248,7 @@ export const register: Register = on => {
         if (files) files = [propio, ...files]
         else blocks.unshift({ name: 'reglasNacho', text: reglas }) // otro hook reescribió claudeMd: bloque aparte
       }
-      blocks.push({ name: 'tablero', text: armarTablero({ planes, pruebas, resumen, git: g, uso: uso?.rateLimits, avisos, automejora: mejora, errores: { texto: textoErrores, ...cfg.errores }, novedades, claudeMd, reglas, autoprueba }) })
+      blocks.push({ name: 'tablero', text: armarTablero({ planes, pruebas, resumen, git: g, uso: uso?.rateLimits, avisos, automejora: mejora, errores: { texto: textoErrores, ...cfg.errores }, novedades, claudeMd, reglas, autoprueba, modelos: cfg.modelos && { texto: textoModelos, ...cfg.modelos } }) })
       return files ? { ...r, blocks, instructionFiles: files } : { ...r, blocks }
     } catch (err) {
       $.ui.log(`harness-nacho: prompt.context falló: ${err}`, { to: 'debug' })

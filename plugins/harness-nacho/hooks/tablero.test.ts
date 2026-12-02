@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { archivosPorcelain, armarTablero, avisoAutomejora, contarPruebas, difResumen, lineaAutoprueba, lineaErrores, lineaNovedades, lineaPeso, lineaResumen, lotes, resumenPlanes, solapes, tareas, tocan, TOPE_KB } from './tablero'
+import { archivosPorcelain, armarTablero, avisoAutomejora, contarPruebas, difResumen, lineaAutoprueba, lineaErrores, lineaModelos, lineaNovedades, lineaPeso, lineaResumen, lotes, resumenPlanes, solapes, tareas, tocan, TOPE_KB } from './tablero'
 import { leerConfig } from './guardianes'
 
 const ERRORES = [
@@ -19,6 +19,22 @@ test('autoprueba (Jarvis AP2): los ❌ y los errores nuevos se ven al abrir; tod
   expect(lineaAutoprueba(undefined)).toBe(undefined)
   expect(lineaAutoprueba('# otra cosa')).toBe(undefined)
   expect(armarTablero({ planes: [], autoprueba: mal })).toMatch(/🤖 Autoprueba/)
+})
+
+test('modelos (Nacho 2026-12-02): pasados los días de harness.json se ofrece buscar uno mejor; sin la clave, nada', async () => {
+  const ahora = Date.parse('2026-12-02T12:00:00Z')
+  const cfg = leerConfig(JSON.stringify({ modelos: { registro: 'docs/REVISION-modelos.md', comando: '/buscar-modelos todo' } }))
+  expect(cfg.modelos).toEqual({ registro: 'docs/REVISION-modelos.md', comando: '/buscar-modelos todo', dias: 14 })
+  expect(leerConfig('{}').modelos).toBe(undefined)
+  const viejo = '# Revisiones\n\n## 2026-11-10 — llm\n- …\n\n## 2026-10-14 — llm\n'
+  const l = lineaModelos({ texto: viejo, ...cfg.modelos! }, ahora)!
+  expect(l).toMatch(/hace 22 días/)
+  expect(l).toMatch(/\/buscar-modelos todo/)
+  expect(lineaModelos({ texto: '## 2026-11-30 — stt\n', ...cfg.modelos! }, ahora)).toBe(undefined)
+  expect(lineaModelos({ texto: '# sin búsquedas\n', ...cfg.modelos! }, ahora)).toMatch(/nunca se buscó/)
+  expect(lineaModelos({ texto: undefined, ...cfg.modelos! }, ahora)).toBe(undefined)
+  expect(lineaModelos(undefined, ahora)).toBe(undefined)
+  expect(armarTablero({ planes: [], ahora, modelos: { texto: viejo, ...cfg.modelos! } })).toMatch(/🧠 Modelos/)
 })
 
 test('errores de la app: cuenta por tipo, avisa los que volvieron y pide arreglarlos antes', async () => {
